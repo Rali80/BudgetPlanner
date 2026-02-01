@@ -1,0 +1,67 @@
+﻿<Window x:Class="BudgetPlanner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BudgetPlanner"
+        xmlns:views="clr-namespace:BudgetPlanner.Views"
+        xmlns:viewmodels="clr-namespace:BudgetPlanner.ViewModels"
+        mc:Ignorable="d"
+        Title="Budget Planner" Height="650" Width="950"
+        Background="{StaticResource BackgroundDarkBrush}"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:TransactionViewModel}">
+            <views:TransactionView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:AbsenceViewModel}">
+            <views:AbsenceView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Background="{StaticResource BackgroundMediumBrush}" 
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Logo -->
+                <TextBlock Text="Budget Planner" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                
+                <!-- Navigation -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Dashboard" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Dashboard" 
+                            Style="{StaticResource NavButton}"/>
+                    <Button Content="Transaktioner" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Transactions"
+                            Style="{StaticResource NavButton}"/>
+                    <Button Content="Frånvaro" 
+                            Command="{Binding NavigateCommand}" 
+                            CommandParameter="Absence"
+                            Style="{StaticResource NavButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="24"/>
+    </Grid>
+</Window>

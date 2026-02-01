@@ -1,0 +1,112 @@
+<UserControl x:Class="BudgetPlanner.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <TextBlock Text="Dashboard" Style="{StaticResource Title}" Margin="0,0,0,24"/>
+        
+        <!-- Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Left: Summary Cards -->
+            <StackPanel Margin="0,0,12,0">
+                
+                <!-- Income -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Inkomster" Style="{StaticResource Subtitle}"/>
+                            <TextBlock Text="Denna månad" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding TotalIncome, StringFormat={}{0:N0} kr}" 
+                                   FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}" 
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Expenses -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Utgifter" Style="{StaticResource Subtitle}"/>
+                            <TextBlock Text="Denna månad" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding TotalExpenses, StringFormat={}{0:N0} kr}" 
+                                   FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource DangerBrush}" 
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Balance -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Saldo" Style="{StaticResource Subtitle}"/>
+                            <TextBlock Text="Tillgängligt" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Balance, StringFormat={}{0:N0} kr}" 
+                                   FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}" 
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Absence -->
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Frånvaro" Style="{StaticResource Subtitle}"/>
+                            <TextBlock Text="{Binding AbsenceCount, StringFormat={}{0} dagar denna månad}" 
+                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding AbsenceImpact, StringFormat={}{0:N0} kr}" 
+                                   FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}" 
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+            
+            <!-- Right: Forecast -->
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0" VerticalAlignment="Top">
+                <StackPanel HorizontalAlignment="Center" Margin="20">
+                    <TextBlock Text="Prognos" Style="{StaticResource Subtitle}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding ForecastText}" Foreground="{StaticResource TextSecondaryBrush}" 
+                               FontSize="13" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                    <TextBlock Text="{Binding ForecastAmount, StringFormat={}{0:N0} kr}" 
+                               FontSize="36" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" 
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Baserat på återkommande poster" Foreground="{StaticResource TextSecondaryBrush}" 
+                               FontSize="11" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
